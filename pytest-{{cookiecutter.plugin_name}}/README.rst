@@ -64,10 +64,17 @@ If you encounter any problems, please `file an issue`_ along with a detailed des
 
 .. _`Cookiecutter`: https://github.com/audreyr/cookiecutter
 .. _`@hackebrot`: https://github.com/hackebrot
+{% if cookiecutter.license == "MIT" -%}
 .. _`MIT`: https://opensource.org/licenses/MIT
+{% elif cookiecutter.license == "BSD-3" -%}
 .. _`BSD-3`: https://opensource.org/licenses/BSD-3-Clause
-.. _`GNU GPL v3.0`: https://www.gnu.org/licenses/gpl-3.0.txt
+{% elif cookiecutter.license == "GNU GPL v3.0+" -%}
+.. _`GNU GPL v3.0+`: https://www.gnu.org/licenses/gpl-3.0.txt
+{% elif cookiecutter.license == "Apache Software License 2.0" -%}
 .. _`Apache Software License 2.0`: https://www.apache.org/licenses/LICENSE-2.0
+{% elif cookiecutter.license == "Mozilla Public License 2.0" -%}
+.. _`Mozilla Public License 2.0`: https://www.mozilla.org/media/MPL/2.0/index.txt
+{% endif -%}
 .. _`cookiecutter-pytest-plugin`: https://github.com/pytest-dev/cookiecutter-pytest-plugin
 .. _`file an issue`: https://github.com/{{cookiecutter.github_username}}/pytest-{{cookiecutter.plugin_name}}/issues
 .. _`pytest`: https://github.com/pytest-dev/pytest
